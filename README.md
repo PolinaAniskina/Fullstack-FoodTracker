@@ -25,5 +25,5 @@
 ![Добавление приема пищи](docs/screenshots/addMeal.png)
 ![Пока что оно идет в консоль](docs/screenshots/addMeal1.png)
 ![Вот консоль](docs/screenshots/addMeal2.png)
-![Заглушка профиля](docs/screenshots/profile.png)
-![Заглушка статистики](docs/screenshots/stats.png)
+![Профиль](docs/screenshots/profile1.png)
+![Статистика](docs/screenshots/stats1.png)
