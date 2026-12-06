@@ -29,3 +29,11 @@ class MealResponse(MealCreate):
     created_at: datetime
     class Config:
         from_attributes = True
+
+class MealUpdate(BaseModel):
+    title: Optional[str] = None
+    calories: Optional[float] = None
+    protein: Optional[float] = None
+    fat: Optional[float] = None
+    carbs: Optional[float] = None
+    image_url: Optional[str] = None

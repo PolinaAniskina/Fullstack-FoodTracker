@@ -22,3 +22,14 @@ def delete_meal(meal_id: int, db: Session = Depends(get_db)):
     if db_meal is None:
         raise HTTPException(status_code=404, detail="Прием пищи не найден")
     return None # 204 No Content
+
+@router.patch("/{meal_id}", response_model=schemas.MealResponse)
+def update_meal(
+    meal_id: int, 
+    meal_update: schemas.MealUpdate, 
+    db: Session = Depends(get_db)
+):
+    db_meal = crud.update_meal(db, meal_id=meal_id, meal_update=meal_update)
+    if db_meal is None:
+        raise HTTPException(status_code=404, detail="Прием пищи не найден")
+    return db_meal

@@ -30,3 +30,18 @@ def delete_meal(db: Session, meal_id: int):
         db.delete(db_meal)
         db.commit()
     return db_meal
+
+def update_meal(db: Session, meal_id: int, meal_update: schemas.MealUpdate):
+    db_meal = db.query(models.Meal).filter(models.Meal.id == meal_id).first()
+    if not db_meal:
+        return None
+    
+    # exclude_unset=True берет только те поля, которые явно передал пользователь
+    update_data = meal_update.model_dump(exclude_unset=True) 
+    
+    for key, value in update_data.items():
+        setattr(db_meal, key, value) # setattr(obj, 'title', 'Новое имя') -> obj.title = 'Новое имя'
+    
+    db.commit()
+    db.refresh(db_meal)
+    return db_meal
