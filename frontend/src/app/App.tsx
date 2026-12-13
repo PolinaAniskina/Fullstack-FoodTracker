@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/Layout';
-import { DiaryPage } from './pages/DiaryPage';
-import { AddMealPage } from './pages/AddMealPage';
-import { StatsPage } from './pages/StatsPage';
-import { ProfilePage } from './pages/ProfilePage';
+import { Layout } from '../shared/ui/Layout';
+import { DiaryPage } from '../pages/DiaryPage';
+import { AddMealPage } from '../pages/AddMealPage';
+import { StatsPage } from '../pages/StatsPage';
+import { ProfilePage } from '../pages/ProfilePage';
 
 function App() {
   return (

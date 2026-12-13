@@ -1,10 +1,10 @@
 export interface Meal {
-    id: string;
+    id?: number;
     title: string;
     calories: number;
     protein: number;
     fat: number;
     carbs: number;
-    imageUrl?: string;
-    time: string;
+    image_url?: string | null;
+    user_id?: number;
 }
